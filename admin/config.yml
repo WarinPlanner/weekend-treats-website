@@ -1,0 +1,19 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "หน้าเว็บ"
+    files:
+      - label: "หน้าแรก"
+        name: "home"
+        file: "index.html"
+        fields:
+          - {label: "ชื่อร้าน", name: "title", widget: "string"}
+          - {label: "คำอธิบายร้าน", name: "description", widget: "text"}
+          - {label: "เบอร์โทร", name: "phone", widget: "string"}
+          - {label: "อีเมล", name: "email", widget: "string"}
