@@ -1,25 +1,370 @@
----
-title: Weekend Treats by Warin
-description: >
-  Weekend Treats by Warin
-
-  is a food and beverage brand dedicated to bringing warmth, simplicity, and genuine care to every occasion.
-
-  With over 15 years of experience in hospitality and event management, we blend customer insight with operational expertise to deliver a seamless and heartfelt service.
-
-
-  Our vision is to evolve from catering to full-scale event organization — creating meaningful moments through flavors, warmth, and professionalism.
-phone: 081 514 6939
-email: Warinplanner@gmail.com
----
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="th">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>จัดการเนื้อหา - Weekend Treats</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekend Treats - ขนมหวานสุดพิเศษ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Kanit', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
 </head>
-<body>
-  <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
-</body>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl font-bold text-purple-600">🧁 Weekend Treats</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="text-gray-900 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">หน้าแรก</a>
+                        <a href="#menu" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">เมนู</a>
+                        <a href="#about" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">เกี่ยวกับเรา</a>
+                        <a href="#contact" class="text-gray-700 hover:text-purple-600 px-3 py-2 rounded-md text-sm font-medium transition-colors">ติดต่อ</a>
+                        <a href="/admin" class="bg-purple-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-purple-700 transition-colors">จัดการเนื้อหา</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-700 hover:text-purple-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white border-t">
+                <a href="#home" class="text-gray-900 block px-3 py-2 rounded-md text-base font-medium">หน้าแรก</a>
+                <a href="#menu" class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium">เมนู</a>
+                <a href="#about" class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium">เกี่ยวกับเรา</a>
+                <a href="#contact" class="text-gray-700 block px-3 py-2 rounded-md text-base font-medium">ติดต่อ</a>
+                <a href="/admin" class="bg-purple-600 text-white block px-3 py-2 rounded-md text-base font-medium">จัดการเนื้อหา</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient min-h-screen flex items-center">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-white">
+                    <h1 id="store-name" class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                        Weekend Treats
+                    </h1>
+                    <p id="store-description" class="text-xl lg:text-2xl mb-8 opacity-90 leading-relaxed">
+                        ร้านขนมหวานสุดพิเศษ เสิร์ฟความหวานและความสุขในทุกวันหยุด
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#menu" class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition-colors text-center">
+                            ดูเมนูขนม
+                        </a>
+                        <a href="#contact" class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-purple-600 transition-colors text-center">
+                            ติดต่อเรา
+                        </a>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="animate-float">
+                        <div class="w-80 h-80 bg-white bg-opacity-20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                            <span class="text-8xl">🧁</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">เมนูขนมหวาน</h2>
+                <p class="text-xl text-gray-600">ขนมสดใหม่ทำทุกวัน ด้วยวัตถุดิบคุณภาพ</p>
+            </div>
+            <div id="menu-items" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu items will be loaded here -->
+                <div class="card-hover bg-gray-50 rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🍰</div>
+                    <h3 class="text-xl font-semibold mb-2">เค้กช็อกโกแลต</h3>
+                    <p class="text-gray-600 mb-4">เค้กช็อกโกแลตเข้มข้น หน้านุ่ม ใจหวาน</p>
+                    <span class="text-2xl font-bold text-purple-600">฿350</span>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🧁</div>
+                    <h3 class="text-xl font-semibold mb-2">คัพเค้กวานิลลา</h3>
+                    <p class="text-gray-600 mb-4">คัพเค้กนุ่มฟู รสวานิลลาหอมหวาน</p>
+                    <span class="text-2xl font-bold text-purple-600">฿80</span>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🍪</div>
+                    <h3 class="text-xl font-semibold mb-2">คุกกี้ช็อกชิป</h3>
+                    <p class="text-gray-600 mb-4">คุกกี้กรอบนอกนุ่มใน เต็มไปด้วยช็อกชิป</p>
+                    <span class="text-2xl font-bold text-purple-600">฿120</span>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🥧</div>
+                    <h3 class="text-xl font-semibold mb-2">พายแอปเปิ้ล</h3>
+                    <p class="text-gray-600 mb-4">พายแอปเปิ้ลหอมอบ เปลือกกรอบ ไส้หวานซ่า</p>
+                    <span class="text-2xl font-bold text-purple-600">฿280</span>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🍮</div>
+                    <h3 class="text-xl font-semibold mb-2">ครีมบรูเล่</h3>
+                    <p class="text-gray-600 mb-4">ครีมบรูเล่หอมวานิลลา หน้าคาราเมลกรอบ</p>
+                    <span class="text-2xl font-bold text-purple-600">฿180</span>
+                </div>
+                <div class="card-hover bg-gray-50 rounded-2xl p-6 text-center">
+                    <div class="text-6xl mb-4">🍩</div>
+                    <h3 class="text-xl font-semibold mb-2">โดนัทเคลือบ</h3>
+                    <p class="text-gray-600 mb-4">โดนัทนุ่มฟู เคลือบช็อกโกแลตหวานมัน</p>
+                    <span class="text-2xl font-bold text-purple-600">฿60</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold text-gray-900 mb-6">เกี่ยวกับเรา</h2>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        Weekend Treats เกิดจากความรักในการทำขนม และความต้องการที่จะส่งมอบความสุขให้กับทุกคน 
+                        เราเริ่มต้นจากครัวเล็กๆ ในบ้าน ด้วยสูตรที่ถ่ายทอดมาจากคุณยาย
+                    </p>
+                    <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        วันนี้เราภูมิใจที่ได้เสิร์ฟขนมหวานคุณภาพ ทำสดใหม่ทุกวัน 
+                        ด้วยวัตถุดิบที่คัดสรรมาอย่างดี และความใส่ใจในทุกรายละเอียด
+                    </p>
+                    <div class="flex items-center space-x-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600">5+</div>
+                            <div class="text-sm text-gray-600">ปีประสบการณ์</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600">1000+</div>
+                            <div class="text-sm text-gray-600">ลูกค้าพึงพอใจ</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600">50+</div>
+                            <div class="text-sm text-gray-600">สูตรขนม</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-center">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="w-32 h-32 bg-purple-200 rounded-2xl flex items-center justify-center text-4xl">🍰</div>
+                        <div class="w-32 h-32 bg-pink-200 rounded-2xl flex items-center justify-center text-4xl">🧁</div>
+                        <div class="w-32 h-32 bg-yellow-200 rounded-2xl flex items-center justify-center text-4xl">🍪</div>
+                        <div class="w-32 h-32 bg-green-200 rounded-2xl flex items-center justify-center text-4xl">🥧</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">ติดต่อเรา</h2>
+                <p class="text-xl text-gray-600">พร้อมให้บริการและตอบคำถามทุกเรื่อง</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">ที่อยู่</h3>
+                                <p class="text-gray-600">123 ถนนขนมหวาน แขวงความสุข<br>เขตรสชาติ กรุงเทพฯ 10110</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">เบอร์โทร</h3>
+                                <p id="store-phone" class="text-gray-600">02-xxx-xxxx</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">อีเมล</h3>
+                                <p id="store-email" class="text-gray-600">info@weekendtreats.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 p-3 rounded-full">
+                                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900">เวลาทำการ</h3>
+                                <p class="text-gray-600">จันทร์ - ศุกร์: 9:00 - 20:00<br>เสาร์ - อาทิตย์: 8:00 - 21:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-2">ชื่อ-นามสกุล</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">อีเมล</label>
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">เบอร์โทร</label>
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">ข้อความ</label>
+                            <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-purple-700 transition-colors">
+                            ส่งข้อความ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">🧁 Weekend Treats</h3>
+                    <p class="text-gray-400">ขนมหวานสุดพิเศษ เสิร์ฟความหวานและความสุขในทุกวันหยุด</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">เมนูหลัก</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition-colors">หน้าแรก</a></li>
+                        <li><a href="#menu" class="hover:text-white transition-colors">เมนูขนม</a></li>
+                        <li><a href="#about" class="hover:text-white transition-colors">เกี่ยวกับเรา</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">ติดต่อเรา</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">ติดตามเรา</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <span class="text-2xl">📘</span>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <span class="text-2xl">📷</span>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <span class="text-2xl">🐦</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Weekend Treats. สงวนลิขสิทธิ์.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Contact form handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData);
+            
+            // Show success message
+            alert('ขอบคุณสำหรับข้อความของคุณ! เราจะติดต่อกลับโดยเร็วที่สุด');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Load content from Netlify CMS (if available)
+        async function loadCMSContent() {
+            try {
+                // This would typically load from your CMS API
+                // For now, we'll use the default content
+                console.log('CMS content loading...');
+            } catch (error) {
+                console.log('Using default content');
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCMSContent();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98aec925e73dd02c',t:'MTc1OTg1NDY1NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
